@@ -1,0 +1,17 @@
+[Unit]
+Description=tyso2025 Node API
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/var/www/meiduc
+# Use an env file to store sensitive variables
+EnvironmentFile=/var/www/meiduc/.env
+ExecStart=/usr/bin/node /var/www/meiduc/server.js
+Restart=on-failure
+RestartSec=5
+User=www-data
+Group=www-data
+
+[Install]
+WantedBy=multi-user.target
